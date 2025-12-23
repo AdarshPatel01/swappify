@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Test Data - SwapCircle</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .info-box {
+            background: #f0f9ff;
+            border: 2px solid #0ea5e9;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .info-box h3 {
+            color: #0369a1;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .info-box p {
+            color: #075985;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .stats {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+        .stat-label {
+            color: #6b7280;
+            font-size: 14px;
+        }
+        .stat-value {
+            color: #111827;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        button {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 12px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .secondary-btn {
+            background: #f3f4f6;
+            color: #374151;
+        }
+        .secondary-btn:hover {
+            background: #e5e7eb;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .success {
+            background: #10b981;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+            text-align: center;
+            font-weight: 500;
+        }
+        .link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Data Generator</h1>
+        <p class="subtitle">Add sample items to test the search functionality</p>
+
+        <div class="info-box">
+            <h3>ℹ️ Why do I need this?</h3>
+            <p>
+                The Browse Items section only shows items from <strong>other users</strong>. 
+                Since you're currently the only user, you need test data from "fake users" to see how search works.
+            </p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-row">
+                <span class="stat-label">Total Items</span>
+                <span class="stat-value" id="totalItems">0</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Your Items</span>
+                <span class="stat-value" id="yourItems">0</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Test Items</span>
+                <span class="stat-value" id="testItems">0</span>
+            </div>
+        </div>
+
+        <button onclick="addSingleTestItem()">➕ Add One Test Item</button>
+        <button onclick="addMultipleTestItems()">➕ Add 5 Test Items</button>
+        <button onclick="refreshStats()" class="secondary-btn">🔄 Refresh Stats</button>
+        <button onclick="clearTestItems()" class="secondary-btn">🗑️ Clear Test Items Only</button>
+
+        <div class="success" id="successMsg"></div>
+
+        <p style="text-align: center; margin-top: 30px; color: #6b7280; font-size: 14px;">
+            After adding items, go to <a href="/" class="link">Dashboard</a> to test search
+        </p>
+    </div>
+
+    <script>
+        const testUserId = 'test-user-12345';
+        
+        const sampleItems = [
+            {
+                name: "Vintage Leather Jacket",
+                description: "Classic brown leather jacket in excellent condition. Perfect for fall weather.",
+                category: "Clothes"
+            },
+            {
+                name: "MacBook Pro 2020",
+                description: "13-inch MacBook Pro with M1 chip, 8GB RAM, 256GB SSD. Barely used, like new condition.",
+                category: "Electronics"
+            },
+            {
+                name: "The Great Gatsby",
+                description: "First edition hardcover book in mint condition. A classic American novel.",
+                category: "Books"
+            },
+            {
+                name: "Coffee Table",
+                description: "Modern wooden coffee table with glass top. Dimensions: 120cm x 60cm.",
+                category: "Home Goods"
+            },
+            {
+                name: "Guitar Lessons",
+                description: "Professional guitar instructor offering beginner to intermediate lessons. 10 years experience.",
+                category: "Skill"
+            },
+            {
+                name: "Yoga Mat",
+                description: "Premium eco-friendly yoga mat with carrying strap. Non-slip surface, 6mm thick.",
+                category: "Other"
+            },
+            {
+                name: "iPhone 13",
+                description: "128GB iPhone 13 in blue. Excellent condition with original box and accessories.",
+                category: "Electronics"
+            },
+            {
+                name: "Winter Coat",
+                description: "Warm winter coat with fur hood. Size M, perfect for cold weather.",
+                category: "Clothes"
+            }
+        ];
+
+        function addSingleTestItem() {
+            const items = JSON.parse(localStorage.getItem('items') || '[]');
+            const randomItem = sampleItems[Math.floor(Math.random() * sampleItems.length)];
+            
+            const newItem = {
+                ...randomItem,
+                userId: testUserId,
+                userName: "Test User",
+                images: [],
+                createdAt: new Date().toISOString()
+            };
+            
+            items.push(newItem);
+            localStorage.setItem('items', JSON.stringify(items));
+            
+            showSuccess(`Added "${newItem.name}" to the system!`);
+            refreshStats();
+        }
+
+        function addMultipleTestItems() {
+            const items = JSON.parse(localStorage.getItem('items') || '[]');
+            let addedCount = 0;
+            
+            for (let i = 0; i < 5; i++) {
+                const randomItem = sampleItems[Math.floor(Math.random() * sampleItems.length)];
+                const newItem = {
+                    ...randomItem,
+                    name: randomItem.name + ` #${Date.now() + i}`,
+                    userId: testUserId,
+                    userName: "Test User",
+                    images: [],
+                    createdAt: new Date().toISOString()
+                };
+                items.push(newItem);
+                addedCount++;
+            }
+            
+            localStorage.setItem('items', JSON.stringify(items));
+            showSuccess(`Added ${addedCount} test items to the system!`);
+            refreshStats();
+        }
+
+        function clearTestItems() {
+            if (!confirm('Are you sure you want to clear all test items?')) return;
+            
+            const items = JSON.parse(localStorage.getItem('items') || '[]');
+            const filtered = items.filter(item => item.userId !== testUserId);
+            localStorage.setItem('items', JSON.stringify(filtered));
+            
+            showSuccess('Test items cleared!');
+            refreshStats();
+        }
+
+        function refreshStats() {
+            const items = JSON.parse(localStorage.getItem('items') || '[]');
+            const currentUser = JSON.parse(localStorage.getItem('swapCircleCurrentUser') || '{}');
+            
+            const yourItems = items.filter(item => item.userId === currentUser.id).length;
+            const testItems = items.filter(item => item.userId === testUserId).length;
+            
+            document.getElementById('totalItems').textContent = items.length;
+            document.getElementById('yourItems').textContent = yourItems;
+            document.getElementById('testItems').textContent = testItems;
+        }
+
+        function showSuccess(message) {
+            const successMsg = document.getElementById('successMsg');
+            successMsg.textContent = message;
+            successMsg.style.display = 'block';
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 3000);
+        }
+
+        // Load stats on page load
+        refreshStats();
+    </script>
+</body>
+</html>
